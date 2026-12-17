@@ -326,4 +326,90 @@
         <g fill="none" stroke="#c9a86a" stroke-width="2.2" stroke-linecap="round">
           <path d="M20 44 Q25 36 30 43"/>
           <path d="M31 42 Q36 34 41 41"/>
-        
+          <path d="M42 41 Q47 33 52 41"/>
+          <path d="M53 43 Q58 36 62 44"/>
+        </g>
+        <path d="M15 54 C27 62 53 62 65 54" fill="none"
+              stroke="#c9a86a" stroke-width="2" opacity=".55"/>
+      </svg>
+      <h3>北吃饺子</h3>
+      <p>冬至不端饺子碗<br>冻掉耳朵没人管</p>
+    </article>
+
+    <article class="card">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <linearGradient id="gBowl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#eaf2ff"/>
+            <stop offset="1" stop-color="#a5bde6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="28" cy="40" r="11" fill="#fffdf7"/>
+        <circle cx="46" cy="33" r="12" fill="#fffdf7"/>
+        <circle cx="60" cy="42" r="9"  fill="#fffdf7"/>
+        <path d="M14 44 L66 44 C64 60 54 70 40 70 C26 70 16 60 14 44 Z"
+              fill="url(#gBowl)" stroke="#7f9bc9" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 44 Q40 53 66 44" fill="none" stroke="#7f9bc9" stroke-width="2"/>
+      </svg>
+      <h3>南吃汤圆</h3>
+      <p>家家捣米做汤圆<br>知是明朝冬至天</p>
+    </article>
+
+    <article class="card">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <g stroke="#bcd4ff" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M40 10 V70"/>
+          <path d="M16 25 L64 55"/>
+          <path d="M64 25 L16 55"/>
+          <path d="M40 22 L32 14 M40 22 L48 14"/>
+          <path d="M40 58 L32 66 M40 58 L48 66"/>
+          <path d="M22 42 L16 46 M22 42 L16 38"/>
+          <path d="M58 42 L64 46 M58 42 L64 38"/>
+        </g>
+        <circle cx="40" cy="40" r="4" fill="#dce8ff"/>
+      </svg>
+      <h3>数九消寒</h3>
+      <p>九九消寒图<br>一日一瓣梅花</p>
+    </article>
+
+  </section>
+
+  <footer>冬至已至 · 春日可期</footer>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const rand = (min, max) => Math.random() * (max - min) + min;
+
+  /* ---------- 星星 ---------- */
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 95; i++) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', rand(0, 900).toFixed(1));
+    c.setAttribute('cy', rand(0, 300).toFixed(1));
+    c.setAttribute('r',  rand(0.5, 1.9).toFixed(2));
+    c.setAttribute('fill', '#ffffff');
+    c.style.animation = `twinkle ${rand(2, 5).toFixed(1)}s ease-in-out ` +
+                        `${rand(0, 5).toFixed(1)}s infinite`;
+    stars.appendChild(c);
+  }
+
+  /* ---------- 飘雪 ---------- */
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 72; i++) {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', rand(0, 900).toFixed(1));
+    c.setAttribute('cy', '-10');
+    c.setAttribute('r',  rand(0.8, 2.6).toFixed(2));
+    c.setAttribute('fill', '#ffffff');
+    c.setAttribute('opacity', rand(0.35, 0.85).toFixed(2));
+    c.style.setProperty('--dx', rand(-45, 45).toFixed(0) + 'px');
+    c.style.animation = `snowfall ${rand(9, 18).toFixed(1)}s linear ` +
+                        `${rand(0, 14).toFixed(1)}s infinite`;
+    snow.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>
